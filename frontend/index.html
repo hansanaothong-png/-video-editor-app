@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Editor Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fas fa-video"></i>
+            <span>Video Pro</span>
+        </div>
+        <nav>
+            <a href="#" class="active" data-page="dashboard">
+                <i class="fas fa-th-large"></i>
+                Dashboard
+            </a>
+            <a href="#" data-page="upload">
+                <i class="fas fa-upload"></i>
+                Upload
+            </a>
+            <a href="#" data-page="projects">
+                <i class="fas fa-folder"></i>
+                Projects
+            </a>
+            <a href="#" data-page="settings">
+                <i class="fas fa-cog"></i>
+                Settings
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header>
+            <h1 id="page-title">Dashboard</h1>
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-profile">
+                    <span>John Doe</span>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Page -->
+        <section id="page-dashboard" class="page active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-video"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="total-projects">0</span>
+                        <span class="stat-label">Total Projects</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #4CAF50;"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="completed-projects">0</span>
+                        <span class="stat-label">Completed</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #FF9800;"><i class="fas fa-spinner"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="processing-projects">0</span>
+                        <span class="stat-label">Processing</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #f44336;"><i class="fas fa-times-circle"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="failed-projects">0</span>
+                        <span class="stat-label">Failed</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recent-projects">
+                <h2>Recent Projects</h2>
+                <div class="projects-list" id="recent-projects-list">
+                    <!-- Projects will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Page -->
+        <section id="page-upload" class="page">
+            <div class="upload-container">
+                <div class="upload-zone" id="upload-zone">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Drop your video here</h3>
+                    <p>or click to browse</p>
+                    <input type="file" id="file-input" accept="video/*" multiple>
+                    <div class="upload-options">
+                        <label>
+                            <input type="checkbox" id="remove-silence" checked>
+                            Remove Silence
+                        </label>
+                        <label>
+                            <input type="checkbox" id="remove-um-uh">
+                            Remove "Um", "Uh"
+                        </label>
+                        <label>
+                            <input type="checkbox" id="auto-subtitles">
+                            Auto Subtitles
+                        </label>
+                        <label>
+                            <input type="checkbox" id="auto-zoom">
+                            Auto Zoom
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="upload-queue" id="upload-queue">
+                    <!-- Upload queue items will appear here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Page -->
+        <section id="page-projects" class="page">
+            <div class="projects-header">
+                <h2>All Projects</h2>
+                <div class="filter-controls">
+                    <select id="status-filter">
+                        <option value="all">All</option>
+                        <option value="queued">Queued</option>
+                        <option value="processing">Processing</option>
+                        <option value="completed">Completed</option>
+                        <option value="failed">Failed</option>
+                    </select>
+                    <button id="refresh-projects" class="btn btn-secondary">
+                        <i class="fas fa-sync"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="projects-list" id="projects-list">
+                <!-- All projects will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Settings Page -->
+        <section id="page-settings" class="page">
+            <div class="settings-container">
+                <div class="settings-section">
+                    <h3>General Settings</h3>
+                    <div class="setting-item">
+                        <label>Output Format</label>
+                        <select id="output-format">
+                            <option value="mp4">MP4 (H.264)</option>
+                            <option value="mov">MOV (ProRes)</option>
+                            <option value="mkv">MKV</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>Video Quality</label>
+                        <select id="video-quality">
+                            <option value="high">High</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>Auto Cleanup</label>
+                        <input type="checkbox" id="auto-cleanup" checked>
+                        <span>Delete files after 7 days</span>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>Processing Settings</h3>
+                    <div class="setting-item">
+                        <label>Silence Threshold</label>
+                        <input type="range" id="silence-threshold" min="-60" max="-20" value="-40">
+                        <span id="threshold-value">-40 dB</span>
+                    </div>
+                    <div class="setting-item">
+                        <label>Min Silence Duration</label>
+                        <input type="range" id="min-silence" min="0.1" max="1.0" step="0.1" value="0.3">
+                        <span id="silence-duration-value">0.3s</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/upload.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
