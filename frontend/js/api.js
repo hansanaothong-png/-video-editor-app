@@ -1,4 +1,4 @@
-const API_BASE = 'http://localhost:8000/api';
+const API_BASE = 'https://video-editor-app.onrender.com/api';
 
 class VideoAPI {
     static async getProjects() {
